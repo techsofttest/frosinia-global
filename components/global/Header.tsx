@@ -2,12 +2,24 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, Plus, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { navigation } from "./navigation";
 
+const serviceNames = [
+  "Commercial Brokerage and Business Introductions",
+  "Buyer and Seller Coordination",
+  "Supplier and Distributor Identification",
+  "Commercial Opportunity Sourcing",
+  "Negotiation and Transaction Coordination Support",
+  "Market and Counterparty Liaison",
+  "Ongoing Relationship and Follow-up Support",
+  "Offshore Crude Oil Brokerage",
+];
+
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
 
   return (
     <header className="sticky top-0 z-50 bg-white shadow-sm">
@@ -49,16 +61,56 @@ export function Header() {
         </a>
 
         <nav className="ml-auto hidden items-center gap-4 lg:flex xl:gap-6">
-          {navigation.map((item) => (
-            <a
-              key={item.label}
-              href={item.href}
-              className="nav-link inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-semibold text-ink-soft xl:text-sm"
-            >
-              <span>{item.label}</span>
-              {item.href === "#contact" && <ArrowUpRight size={18} />}
-            </a>
-          ))}
+          {navigation.map((item) =>
+            item.href === "#services" ? (
+              <div
+                key={item.label}
+                className="relative"
+                onMouseEnter={() => setServicesOpen(true)}
+                onMouseLeave={() => setServicesOpen(false)}
+              >
+                <a
+                  href={item.href}
+                  onClick={() => setServicesOpen((prev) => !prev)}
+                  className="nav-link inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-semibold text-ink-soft xl:text-sm"
+                >
+                  <span>{item.label}</span>
+                  <Plus
+                    size={15}
+                    className={`transition-transform duration-200 ${
+                      servicesOpen ? "rotate-45" : ""
+                    }`}
+                  />
+                </a>
+
+                {servicesOpen && (
+                  <div className="absolute left-0 top-full z-50 w-80 pt-3">
+                    <div className="border border-black/10 bg-white py-2 shadow-xl">
+                      {serviceNames.map((name) => (
+                        <a
+                          key={name}
+                          href="#services"
+                          onClick={() => setServicesOpen(false)}
+                          className="block px-4 py-2.5 text-sm font-medium text-ink-soft transition hover:bg-surface hover:text-brand-dark"
+                        >
+                          {name}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <a
+                key={item.label}
+                href={item.href}
+                className="nav-link inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-semibold text-ink-soft xl:text-sm"
+              >
+                <span>{item.label}</span>
+                {item.href === "#contact" && <ArrowUpRight size={18} />}
+              </a>
+            )
+          )}
         </nav>
 
         <button
