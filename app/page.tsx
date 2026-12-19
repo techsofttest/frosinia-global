@@ -14,7 +14,7 @@ import { ContactSection } from "../components/home/ContactSection";
 
 export default function HomePage() {
   return (
-    <main className="overflow-hidden bg-white">
+    <main className="overflow-x-clip bg-white">
       <Header />
       <HeroSection />
       <AboutSection />

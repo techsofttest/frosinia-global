@@ -10,7 +10,7 @@ export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="relative z-50 bg-white">
+    <header className="sticky top-0 z-50 bg-white shadow-sm">
       <div className="border-b border-white/10 bg-ink text-white/90">
         <div className="mx-auto flex max-w-screen-2xl items-center justify-between px-5 py-3 text-sm sm:px-8 xl:px-16">
           <p className="hidden sm:block">Dubai, United Arab Emirates</p>
