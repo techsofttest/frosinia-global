@@ -43,7 +43,7 @@ export function AboutOverviewSection() {
           <ScrollReveal delay={0.1} className="relative">
             <div className="relative aspect-[4/3] w-full overflow-hidden border-4 border-white shadow-sm">
               <Image
-                src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=90"
+                src="/about/overview.jpg"
                 alt="Dubai international business district"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
