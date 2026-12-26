@@ -5,7 +5,13 @@ import { Button } from "../ui/Button";
 import { Eyebrow } from "../ui/Eyebrow";
 import { ScrollReveal } from "../ui/ScrollReveal";
 
-export function CtaBannerSection() {
+interface CtaBannerSectionProps {
+  dividerFill?: string;
+}
+
+export function CtaBannerSection({
+  dividerFill = "fill-white",
+}: CtaBannerSectionProps) {
   return (
     <section className="relative flex min-h-[420px] items-center overflow-hidden bg-ink sm:min-h-[500px]">
       <svg
@@ -41,7 +47,7 @@ a
           </Button>
         </ScrollReveal>
       </div>
-      <SectionDivider fillClass="fill-white" />
+      <SectionDivider fillClass={dividerFill} />
     </section>
   );
 }

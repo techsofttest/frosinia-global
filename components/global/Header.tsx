@@ -7,14 +7,38 @@ import { motion, AnimatePresence } from "framer-motion";
 import { navigation } from "./navigation";
 
 const serviceNames = [
-  "Commercial Brokerage and Business Introductions",
-  "Buyer and Seller Coordination",
-  "Supplier and Distributor Identification",
-  "Commercial Opportunity Sourcing",
-  "Negotiation and Transaction Coordination Support",
-  "Market and Counterparty Liaison",
-  "Ongoing Relationship and Follow-up Support",
-  "Offshore Crude Oil Brokerage",
+  {
+    name: "Commercial Brokerage and Business Introductions",
+    id: "commercial-brokerage-and-business-introductions",
+  },
+  {
+    name: "Buyer and Seller Coordination",
+    id: "buyer-and-seller-coordination",
+  },
+  {
+    name: "Supplier and Distributor Identification",
+    id: "supplier-and-distributor-identification",
+  },
+  {
+    name: "Commercial Opportunity Sourcing",
+    id: "commercial-opportunity-sourcing",
+  },
+  {
+    name: "Negotiation and Transaction Coordination Support",
+    id: "negotiation-and-transaction-coordination-support",
+  },
+  {
+    name: "Market and Counterparty Liaison",
+    id: "market-and-counterparty-liaison",
+  },
+  {
+    name: "Ongoing Relationship and Follow-up Support",
+    id: "ongoing-relationship-and-follow-up-support",
+  },
+  {
+    name: "Offshore Crude Oil Brokerage",
+    id: "offshore-crude-oil-brokerage",
+  },
 ];
 
 export function Header() {
@@ -62,7 +86,7 @@ export function Header() {
 
         <nav className="ml-auto hidden items-center gap-4 lg:flex xl:gap-6">
           {navigation.map((item) =>
-            item.href === "#services" ? (
+            item.label === "Our Services" ? (
               <div
                 key={item.label}
                 className="relative"
@@ -70,8 +94,11 @@ export function Header() {
                 onMouseLeave={() => setServicesOpen(false)}
               >
                 <a
-                  href={item.href}
-                  onClick={() => setServicesOpen((prev) => !prev)}
+                  href="/services"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setServicesOpen((prev) => !prev);
+                  }}
                   className="nav-link inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-semibold text-ink-soft xl:text-sm"
                 >
                   <span>{item.label}</span>
@@ -86,14 +113,14 @@ export function Header() {
                 {servicesOpen && (
                   <div className="absolute left-0 top-full z-50 w-80 pt-3">
                     <div className="border border-black/10 bg-white py-2 shadow-xl">
-                      {serviceNames.map((name) => (
+                      {serviceNames.map((service) => (
                         <a
-                          key={name}
-                          href="#services"
+                          key={service.id}
+                          href={`/services#${service.id}`}
                           onClick={() => setServicesOpen(false)}
                           className="block px-4 py-2.5 text-sm font-medium text-ink-soft transition hover:bg-surface hover:text-brand-dark"
                         >
-                          {name}
+                          {service.name}
                         </a>
                       ))}
                     </div>
