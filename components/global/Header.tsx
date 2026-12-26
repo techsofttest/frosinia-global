@@ -70,7 +70,7 @@ export function Header() {
 
       <div className="mx-auto flex max-w-screen-2xl items-center justify-between px-5 py-4 sm:px-8 xl:px-16">
         <a
-          href="#home"
+          href="/"
           aria-label="Frosinia Global Group home"
           className="relative flex items-center"
         >
@@ -104,9 +104,8 @@ export function Header() {
                   <span>{item.label}</span>
                   <Plus
                     size={15}
-                    className={`transition-transform duration-200 ${
-                      servicesOpen ? "rotate-45" : ""
-                    }`}
+                    className={`transition-transform duration-200 ${servicesOpen ? "rotate-45" : ""
+                      }`}
                   />
                 </a>
 
