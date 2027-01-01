@@ -1,15 +1,18 @@
 "use client";
 
+import type { CompanyData } from "@/lib/page";
 import { SectionDivider } from "../ui/SectionDivider";
 import { Button } from "../ui/Button";
 import { Eyebrow } from "../ui/Eyebrow";
 import { ScrollReveal } from "../ui/ScrollReveal";
 
 interface CtaBannerSectionProps {
+  data: CompanyData;
   dividerFill?: string;
 }
 
 export function CtaBannerSection({
+  data,
   dividerFill = "fill-white",
 }: CtaBannerSectionProps) {
   return (
@@ -34,9 +37,9 @@ export function CtaBannerSection({
           <Eyebrow theme="dark">Frosinia Global Group L.L.C-FZ</Eyebrow>
 
           <h2 className="mx-auto mt-6 max-w-4xl font-heading text-3xl font-medium leading-[1.08] tracking-tight text-white sm:text-4xl lg:text-5xl">
-            Looking to connect with the right commercial partner?
+            {data.heading}
           </h2>
-a
+
           <Button
             href="#contact"
             theme="dark"
@@ -47,6 +50,7 @@ a
           </Button>
         </ScrollReveal>
       </div>
+
       <SectionDivider fillClass={dividerFill} />
     </section>
   );
