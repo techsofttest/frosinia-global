@@ -5,7 +5,9 @@ import { Footer } from "../../components/global/Footer";
 import { PageHero } from "../../components/global/PageHero";
 import { CtaBannerSection } from "../../components/home/CtaBannerSection";
 import { ServiceDetailSection } from "../../components/services/ServiceDetailSection";
+
 import { getServiceData } from "@/lib/service";
+import { getPages } from "@/lib/page";
 
 // --------------------------------------------------
 // SEO Metadata
@@ -29,7 +31,10 @@ export async function generateMetadata(): Promise<Metadata> {
 // --------------------------------------------------
 
 export default async function ServicesPage() {
-  const response = await getServiceData();
+  const [response, pagesData] = await Promise.all([
+    getServiceData(),
+    getPages(),
+  ]);
 
   const bannerData = response?.data?.bannerData;
   const services = response?.data?.services ?? [];
@@ -66,7 +71,9 @@ export default async function ServicesPage() {
         />
       ))}
 
-      <CtaBannerSection dividerFill="fill-brand" />
+      {pagesData?.company && (
+        <CtaBannerSection dividerFill="fill-brand" data={pagesData.company} />
+      )}
 
       <Footer />
     </main>
