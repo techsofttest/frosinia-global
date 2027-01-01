@@ -251,7 +251,7 @@ export function Header() {
               </div>
 
               <a
-                href="#contact"
+                href="/contact"
                 onClick={() => setMobileOpen(false)}
                 className="mt-5 flex items-center justify-between bg-brand px-5 py-4 font-bold text-ink"
               >
