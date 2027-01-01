@@ -38,12 +38,10 @@ export function ServiceDetailSection({
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <ScrollReveal className={isEven ? "" : "lg:order-2"}>
             <div className="relative h-80 w-full overflow-hidden sm:h-96 lg:h-[440px]">
-              <Image
+              <img
                 src={image}
                 alt={title}
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
+                className="h-full w-full object-cover"
               />
             </div>
           </ScrollReveal>
@@ -57,7 +55,12 @@ export function ServiceDetailSection({
               {description}
             </p>
             <div className="mt-8">
-              <Button href="/contact" variant="secondary" theme="light" size="md">
+              <Button
+                href="/contact"
+                variant="secondary"
+                theme="light"
+                size="md"
+              >
                 Discuss This Service
               </Button>
             </div>

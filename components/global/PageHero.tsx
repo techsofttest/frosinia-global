@@ -26,13 +26,10 @@ export function PageHero({
     <section className="relative overflow-hidden bg-ink py-20 pb-28 text-white sm:py-24 sm:pb-32">
       {imageSrc && (
         <>
-          <Image
+          <img
             src={imageSrc}
             alt={imageAlt || eyebrow}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
+            className="absolute inset-0 h-full w-full object-cover"
           />
           <div
             aria-hidden="true"

@@ -17,6 +17,7 @@ interface ButtonProps {
   size?: ButtonSize;
   showIcon?: boolean;
   className?: string;
+  disabled?: boolean;
 }
 
 const sizeStyles: Record<ButtonSize, string> = {
@@ -26,7 +27,8 @@ const sizeStyles: Record<ButtonSize, string> = {
 
 const variantStyles: Record<ButtonTheme, Record<ButtonVariant, string>> = {
   light: {
-    primary: "bg-ink !text-white border border-ink hover:border-brand hover:!text-ink",
+    primary:
+      "bg-ink !text-white border border-ink hover:border-brand hover:!text-ink",
     secondary:
       "bg-transparent !text-ink border border-ink/75 hover:border-ink hover:!text-white",
     tertiary:
@@ -65,9 +67,13 @@ export function Button({
   size = "md",
   showIcon = true,
   className = "",
+  disabled = false,
 }: ButtonProps) {
   const iconSize = size === "sm" ? 18 : 22;
-  const classes = `group relative inline-flex items-center justify-center overflow-hidden font-heading font-semibold tracking-wide transition-colors duration-300 ease-out active:scale-[0.98] ${sizeStyles[size]} ${variantStyles[theme][variant]} ${className}`;
+
+  const classes = `group relative inline-flex items-center justify-center overflow-hidden font-heading font-semibold tracking-wide transition-colors duration-300 ease-out active:scale-[0.98] ${sizeStyles[size]} ${variantStyles[theme][variant]} ${className} ${
+    disabled ? "cursor-not-allowed opacity-50 pointer-events-none" : ""
+  }`;
 
   const content = (
     <>
@@ -75,6 +81,7 @@ export function Button({
         aria-hidden="true"
         className={`pointer-events-none absolute inset-0 translate-y-full transition-transform duration-300 ease-out group-hover:translate-y-0 ${hoverFillStyles[theme][variant]}`}
       />
+
       {showIcon && (
         <ChevronRight
           size={iconSize}
@@ -82,20 +89,31 @@ export function Button({
           className="relative z-10 shrink-0 transition-transform duration-300 ease-out group-hover:translate-x-1"
         />
       )}
+
       <span className="relative z-10">{children}</span>
     </>
   );
 
   if (href) {
     return (
-      <a href={href} className={classes}>
+      <a
+        href={disabled ? undefined : href}
+        aria-disabled={disabled}
+        className={classes}
+        onClick={disabled ? (e) => e.preventDefault() : undefined}
+      >
         {content}
       </a>
     );
   }
 
   return (
-    <button type={type} onClick={onClick} className={classes}>
+    <button
+      type={type}
+      onClick={onClick}
+      disabled={disabled}
+      className={classes}
+    >
       {content}
     </button>
   );

@@ -1,74 +1,102 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import { ArrowUpRight, Menu, Plus, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { navigation } from "./navigation";
-
-const serviceNames = [
-  {
-    name: "Commercial Brokerage and Business Introductions",
-    id: "commercial-brokerage-and-business-introductions",
-  },
-  {
-    name: "Buyer and Seller Coordination",
-    id: "buyer-and-seller-coordination",
-  },
-  {
-    name: "Supplier and Distributor Identification",
-    id: "supplier-and-distributor-identification",
-  },
-  {
-    name: "Commercial Opportunity Sourcing",
-    id: "commercial-opportunity-sourcing",
-  },
-  {
-    name: "Negotiation and Transaction Coordination Support",
-    id: "negotiation-and-transaction-coordination-support",
-  },
-  {
-    name: "Market and Counterparty Liaison",
-    id: "market-and-counterparty-liaison",
-  },
-  {
-    name: "Ongoing Relationship and Follow-up Support",
-    id: "ongoing-relationship-and-follow-up-support",
-  },
-  {
-    name: "Offshore Crude Oil Brokerage",
-    id: "offshore-crude-oil-brokerage",
-  },
-];
+import { getContactData } from "@/lib/contact";
+import { getServiceData } from "@/lib/service";
+import type { ServiceItem } from "@/lib/service";
 
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [services, setServices] = useState<ServiceItem[]>([]);
+
+  // Contact Information
+  const [contactInfo, setContactInfo] = useState({
+    business_address: "",
+    phone: "",
+    email: "",
+  });
+
+  // Fetch Contact and Service Information
+  useEffect(() => {
+    const fetchHeaderData = async () => {
+      try {
+        const [contactResponse, serviceResponse] = await Promise.all([
+          getContactData(),
+          getServiceData(),
+        ]);
+
+        if (contactResponse?.status && contactResponse.data?.contact) {
+          setContactInfo({
+            business_address:
+              contactResponse.data.contact.business_address || "",
+            phone: contactResponse.data.contact.phone || "",
+            email: contactResponse.data.contact.email || "",
+          });
+        }
+
+        if (serviceResponse?.status && serviceResponse.data?.services) {
+          setServices(serviceResponse.data.services);
+        }
+      } catch (error) {
+        console.error("Failed to fetch header data:", error);
+      }
+    };
+
+    fetchHeaderData();
+  }, []);
+
+  // Generate Service Section ID
+  const getServiceSlug = (title: string) =>
+    title
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
 
   return (
     <header className="sticky top-0 z-50 bg-white shadow-sm">
+      {/* Top Contact Bar */}
       <div className="border-b border-white/10 bg-ink text-white/90">
         <div className="mx-auto flex max-w-screen-2xl items-center justify-between px-5 py-3 text-sm sm:px-8 xl:px-16">
-          <p className="hidden sm:block">Dubai, United Arab Emirates</p>
+          {/* Business Address */}
+          <p className="hidden sm:block">
+            {contactInfo.business_address.split("\n").filter(Boolean).pop()}
+          </p>
+
+          {/* Email and Phone */}
           <div className="ml-auto flex items-center gap-5">
-            <a
-              href="mailto:operations@frosiniaglobal.com"
-              className="transition hover:text-brand"
-            >
-              operations@frosiniaglobal.com
-            </a>
-            <span className="hidden text-white/25 sm:block">|</span>
-            <a
-              href="tel:+971585601617"
-              className="hidden transition hover:text-brand sm:block"
-            >
-              +971 58 560 1617
-            </a>
+            {contactInfo.email && (
+              <a
+                href={`mailto:${contactInfo.email}`}
+                className="transition hover:text-brand"
+              >
+                {contactInfo.email}
+              </a>
+            )}
+
+            {contactInfo.phone && (
+              <>
+                <span className="hidden text-white/25 sm:block">|</span>
+
+                <a
+                  href={`tel:${contactInfo.phone.replace(/[^+\d]/g, "")}`}
+                  className="hidden transition hover:text-brand sm:block"
+                >
+                  {contactInfo.phone}
+                </a>
+              </>
+            )}
           </div>
         </div>
       </div>
 
+      {/* Main Header */}
       <div className="mx-auto flex max-w-screen-2xl items-center justify-between px-5 py-4 sm:px-8 xl:px-16">
+        {/* Logo */}
         <a
           href="/"
           aria-label="Frosinia Global Group home"
@@ -84,6 +112,7 @@ export function Header() {
           />
         </a>
 
+        {/* Desktop Navigation */}
         <nav className="ml-auto hidden items-center gap-4 lg:flex xl:gap-6">
           {navigation.map((item) =>
             item.label === "Our Services" ? (
@@ -102,24 +131,26 @@ export function Header() {
                   className="nav-link inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-semibold text-ink-soft xl:text-sm"
                 >
                   <span>{item.label}</span>
+
                   <Plus
                     size={15}
-                    className={`transition-transform duration-200 ${servicesOpen ? "rotate-45" : ""
-                      }`}
+                    className={`transition-transform duration-200 ${
+                      servicesOpen ? "rotate-45" : ""
+                    }`}
                   />
                 </a>
 
                 {servicesOpen && (
                   <div className="absolute left-0 top-full z-50 w-80 pt-3">
                     <div className="border border-black/10 bg-white py-2 shadow-xl">
-                      {serviceNames.map((service) => (
+                      {services.map((service) => (
                         <a
                           key={service.id}
-                          href={`/services#${service.id}`}
+                          href={`/services#${getServiceSlug(service.title)}`}
                           onClick={() => setServicesOpen(false)}
                           className="block px-4 py-2.5 text-sm font-medium text-ink-soft transition hover:bg-surface hover:text-brand-dark"
                         >
-                          {service.name}
+                          {service.title}
                         </a>
                       ))}
                     </div>
@@ -133,12 +164,14 @@ export function Header() {
                 className="nav-link inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-semibold text-ink-soft xl:text-sm"
               >
                 <span>{item.label}</span>
+
                 {item.href === "#contact" && <ArrowUpRight size={18} />}
               </a>
-            )
+            ),
           )}
         </nav>
 
+        {/* Mobile Menu Button */}
         <button
           type="button"
           onClick={() => setMobileOpen(!mobileOpen)}
@@ -150,6 +183,7 @@ export function Header() {
         </button>
       </div>
 
+      {/* Mobile Navigation */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -167,9 +201,55 @@ export function Header() {
                   className="flex items-center justify-between border-b border-black/5 py-4 text-base font-semibold text-ink"
                 >
                   <span>{item.label}</span>
+
                   <ArrowUpRight size={19} className="text-ink" />
                 </a>
               ))}
+
+              {/* Mobile Services */}
+              <div className="border-b border-black/5">
+                <button
+                  type="button"
+                  onClick={() => setServicesOpen((prev) => !prev)}
+                  className="flex w-full items-center justify-between py-4 text-base font-semibold text-ink"
+                >
+                  Our Services
+                  <Plus
+                    size={19}
+                    className={`transition-transform duration-200 ${
+                      servicesOpen ? "rotate-45" : ""
+                    }`}
+                  />
+                </button>
+
+                <AnimatePresence>
+                  {servicesOpen && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      exit={{ opacity: 0, height: 0 }}
+                      className="overflow-hidden"
+                    >
+                      <div className="grid gap-3 pb-4 pl-4">
+                        {services.map((service) => (
+                          <a
+                            key={service.id}
+                            href={`/services#${getServiceSlug(service.title)}`}
+                            onClick={() => {
+                              setMobileOpen(false);
+                              setServicesOpen(false);
+                            }}
+                            className="text-sm font-medium text-ink-soft transition hover:text-brand-dark"
+                          >
+                            {service.title}
+                          </a>
+                        ))}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+
               <a
                 href="#contact"
                 onClick={() => setMobileOpen(false)}
