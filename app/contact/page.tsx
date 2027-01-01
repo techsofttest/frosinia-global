@@ -6,9 +6,6 @@ import { ContactFormSection } from "../../components/contact/ContactFormSection"
 import { ContactDetailsSection } from "../../components/contact/ContactDetailsSection";
 import { getContactData } from "@/lib/contact";
 
-// Allow request-time rendering
-export const instant = false;
-
 // Dynamic SEO Metadata
 export async function generateMetadata(): Promise<Metadata> {
   const response = await getContactData();

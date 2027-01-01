@@ -36,7 +36,11 @@ export interface ContactApiResponse {
 
 export async function getContactData(): Promise<ContactApiResponse | null> {
   try {
-    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/contact`);
+    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/contact`, {
+      next: {
+        revalidate: 1,
+      },
+    });
 
     if (!response.ok) {
       throw new Error(`Contact API error: ${response.status}`);
