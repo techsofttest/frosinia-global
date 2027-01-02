@@ -106,38 +106,43 @@ export function ContactFormSection() {
   };
 
   return (
-    <section className="relative bg-surface py-20 pb-28 sm:py-28 sm:pb-36">
+    <section className="relative overflow-hidden bg-surface py-14 pb-20 sm:py-20 sm:pb-28 lg:py-28 lg:pb-36">
       <div className="container-main mx-auto max-w-screen-2xl px-5 sm:px-8 xl:px-16">
-        <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
-          <ScrollReveal>
+        <div className="grid items-start gap-8 sm:gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+          {/* Section Introduction */}
+          <ScrollReveal className="lg:sticky lg:top-28">
             <Eyebrow>Send an Enquiry</Eyebrow>
 
-            <h2 className="mt-5 font-heading text-3xl font-medium leading-[1.08] tracking-tight text-ink sm:text-4xl lg:text-5xl">
+            <h2 className="mt-4 font-heading text-2xl font-medium leading-tight tracking-tight text-ink sm:mt-5 sm:text-4xl sm:leading-[1.08] lg:text-5xl">
               Tell us about your{" "}
               <span className="text-brand-dark">commercial goals.</span>
             </h2>
 
-            <p className="mt-6 max-w-md text-base leading-relaxed text-muted sm:text-lg">
+            <p className="mt-4 max-w-md text-sm leading-7 text-muted sm:mt-6 sm:text-base sm:leading-relaxed lg:text-lg">
               Share your requirements and our team will respond to coordinate an
               initial discussion.
             </p>
           </ScrollReveal>
 
-          <ScrollReveal delay={0.08} className="bg-white p-7 sm:p-10">
+          {/* Contact Form */}
+          <ScrollReveal
+            delay={0.08}
+            className="min-w-0 bg-white p-5 sm:p-8 lg:p-10"
+          >
             {submitted ? (
-              <div className="py-8">
+              <div className="py-6 sm:py-8">
                 <Eyebrow>Enquiry Received</Eyebrow>
 
-                <h3 className="mt-4 font-heading text-2xl font-medium text-ink sm:text-3xl">
+                <h3 className="mt-4 font-heading text-xl font-medium leading-tight text-ink sm:text-3xl">
                   Thank you for reaching out.
                 </h3>
 
-                <p className="mt-4 text-base leading-relaxed text-muted">
+                <p className="mt-4 text-sm leading-7 text-muted sm:text-base sm:leading-relaxed">
                   Your enquiry has been submitted successfully. Our team will
                   respond via email or telephone shortly.
                 </p>
 
-                <div className="mt-8">
+                <div className="mt-6 sm:mt-8">
                   <Button
                     type="button"
                     variant="secondary"
@@ -154,10 +159,10 @@ export function ContactFormSection() {
             ) : (
               <form
                 onSubmit={handleSubmit}
-                className="grid gap-6 sm:grid-cols-2"
+                className="grid min-w-0 grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6"
               >
                 {/* Full Name */}
-                <div>
+                <div className="min-w-0">
                   <label
                     htmlFor="name"
                     className="block text-xs font-bold uppercase tracking-wider text-muted"
@@ -171,13 +176,14 @@ export function ContactFormSection() {
                     type="text"
                     required
                     maxLength={255}
+                    autoComplete="name"
                     placeholder="Your name"
-                    className="mt-2 w-full border border-black/15 bg-surface px-4 py-3 text-sm text-ink outline-none transition focus:border-brand-dark"
+                    className="mt-2 min-h-12 w-full min-w-0 border border-black/15 bg-surface px-4 py-3 text-base text-ink outline-none transition placeholder:text-muted/70 focus:border-brand-dark focus:ring-1 focus:ring-brand-dark"
                   />
                 </div>
 
                 {/* Company Name */}
-                <div>
+                <div className="min-w-0">
                   <label
                     htmlFor="company"
                     className="block text-xs font-bold uppercase tracking-wider text-muted"
@@ -190,13 +196,14 @@ export function ContactFormSection() {
                     name="company"
                     type="text"
                     maxLength={255}
+                    autoComplete="organization"
                     placeholder="Company or organization"
-                    className="mt-2 w-full border border-black/15 bg-surface px-4 py-3 text-sm text-ink outline-none transition focus:border-brand-dark"
+                    className="mt-2 min-h-12 w-full min-w-0 border border-black/15 bg-surface px-4 py-3 text-base text-ink outline-none transition placeholder:text-muted/70 focus:border-brand-dark focus:ring-1 focus:ring-brand-dark"
                   />
                 </div>
 
                 {/* Email */}
-                <div>
+                <div className="min-w-0">
                   <label
                     htmlFor="email"
                     className="block text-xs font-bold uppercase tracking-wider text-muted"
@@ -210,13 +217,14 @@ export function ContactFormSection() {
                     type="email"
                     required
                     maxLength={255}
+                    autoComplete="email"
                     placeholder="you@company.com"
-                    className="mt-2 w-full border border-black/15 bg-surface px-4 py-3 text-sm text-ink outline-none transition focus:border-brand-dark"
+                    className="mt-2 min-h-12 w-full min-w-0 border border-black/15 bg-surface px-4 py-3 text-base text-ink outline-none transition placeholder:text-muted/70 focus:border-brand-dark focus:ring-1 focus:ring-brand-dark"
                   />
                 </div>
 
                 {/* Phone */}
-                <div>
+                <div className="min-w-0">
                   <label
                     htmlFor="phone"
                     className="block text-xs font-bold uppercase tracking-wider text-muted"
@@ -229,13 +237,14 @@ export function ContactFormSection() {
                     name="phone"
                     type="tel"
                     maxLength={30}
+                    autoComplete="tel"
                     placeholder="+971 ..."
-                    className="mt-2 w-full border border-black/15 bg-surface px-4 py-3 text-sm text-ink outline-none transition focus:border-brand-dark"
+                    className="mt-2 min-h-12 w-full min-w-0 border border-black/15 bg-surface px-4 py-3 text-base text-ink outline-none transition placeholder:text-muted/70 focus:border-brand-dark focus:ring-1 focus:ring-brand-dark"
                   />
                 </div>
 
                 {/* Message */}
-                <div className="sm:col-span-2">
+                <div className="min-w-0 sm:col-span-2">
                   <label
                     htmlFor="message"
                     className="block text-xs font-bold uppercase tracking-wider text-muted"
@@ -246,11 +255,11 @@ export function ContactFormSection() {
                   <textarea
                     id="message"
                     name="message"
-                    rows={4}
+                    rows={5}
                     required
                     maxLength={5000}
                     placeholder="Briefly describe your commercial requirements or counterparty enquiry..."
-                    className="mt-2 w-full border border-black/15 bg-surface px-4 py-3 text-sm text-ink outline-none transition focus:border-brand-dark"
+                    className="mt-2 min-h-32 w-full min-w-0 resize-y border border-black/15 bg-surface px-4 py-3 text-base leading-relaxed text-ink outline-none transition placeholder:text-muted/70 focus:border-brand-dark focus:ring-1 focus:ring-brand-dark"
                   />
                 </div>
 
@@ -258,7 +267,7 @@ export function ContactFormSection() {
                 {error && (
                   <div
                     role="alert"
-                    className="sm:col-span-2 border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700"
+                    className="border border-red-300 bg-red-50 px-4 py-3 text-sm leading-relaxed text-red-700 sm:col-span-2"
                   >
                     {error}
                   </div>
@@ -266,14 +275,16 @@ export function ContactFormSection() {
 
                 {/* Submit Button */}
                 <div className="sm:col-span-2">
-                  <Button
-                    type="submit"
-                    variant="primary"
-                    theme="light"
-                    disabled={isSubmitting}
-                  >
-                    {isSubmitting ? "Submitting..." : "Submit Enquiry"}
-                  </Button>
+                  <div className="w-full sm:w-auto">
+                    <Button
+                      type="submit"
+                      variant="primary"
+                      theme="light"
+                      disabled={isSubmitting}
+                    >
+                      {isSubmitting ? "Submitting..." : "Submit Enquiry"}
+                    </Button>
+                  </div>
                 </div>
               </form>
             )}

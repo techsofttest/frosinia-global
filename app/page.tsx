@@ -18,11 +18,9 @@ import { ContactSection } from "../components/home/ContactSection";
 import { getHomeData } from "@/lib/home";
 import { getPages } from "@/lib/page";
 import { getServiceData } from "@/lib/service";
+import { getContactData } from "@/lib/contact";
 
-// --------------------------------------------------
 // SEO Metadata
-// --------------------------------------------------
-
 export async function generateMetadata(): Promise<Metadata> {
   const homeData = await getHomeData();
 
@@ -36,15 +34,13 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-// --------------------------------------------------
 // Home Page
-// --------------------------------------------------
-
 export default async function HomePage() {
-  const [homeData, pagesData, serviceData] = await Promise.all([
+  const [homeData, pagesData, serviceData, contactData] = await Promise.all([
     getHomeData(),
     getPages(),
     getServiceData(),
+    getContactData(),
   ]);
 
   return (
@@ -80,7 +76,7 @@ export default async function HomePage() {
         </>
       )}
 
-      <ContactSection />
+      <ContactSection contact={contactData?.data?.contact ?? null} />
 
       <Footer />
     </main>
