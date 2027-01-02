@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { Eyebrow } from "../ui/Eyebrow";
 import { SectionDivider } from "../ui/SectionDivider";
 import { ScrollReveal } from "../ui/ScrollReveal";
@@ -29,14 +28,15 @@ export function PageHero({
           <img
             src={imageSrc}
             alt={imageAlt || eyebrow}
-            className="absolute inset-0 h-full w-full object-cover"
+            className="absolute inset-0 hidden h-full w-full object-cover sm:block"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink/95 via-ink/70 to-ink/20"
+            className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-ink/95 via-ink/70 to-ink/20 sm:block"
           />
         </>
       )}
+
       <div className="container-main relative z-10 mx-auto max-w-screen-2xl px-5 sm:px-8 xl:px-16">
         <ScrollReveal className="max-w-3xl">
           <Eyebrow theme="dark">{eyebrow}</Eyebrow>
