@@ -38,7 +38,7 @@ export async function getContactData(): Promise<ContactApiResponse | null> {
   try {
     const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/contact`, {
       next: {
-        revalidate: 1,
+        revalidate: 10,
       },
     });
 

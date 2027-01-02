@@ -29,7 +29,7 @@ export async function getWhyUsData(): Promise<WhyUsApiResponse | null> {
   try {
     const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/why-us`, {
       next: {
-        revalidate: 1,
+        revalidate: 10,
       },
     });
 

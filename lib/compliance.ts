@@ -31,7 +31,7 @@ export async function getComplianceData(): Promise<ComplianceApiResponse | null>
       `${process.env.NEXT_PUBLIC_API_URL}/compliance`,
       {
         next: {
-          revalidate: 1,
+          revalidate: 10,
         },
       },
     );

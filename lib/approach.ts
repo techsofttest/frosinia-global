@@ -31,7 +31,7 @@ export async function getApproachData(): Promise<ApproachApiResponse | null> {
       `${process.env.NEXT_PUBLIC_API_URL}/approach`,
       {
         next: {
-          revalidate: 1,
+          revalidate: 10,
         },
       },
     );
