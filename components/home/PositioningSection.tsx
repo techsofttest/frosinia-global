@@ -22,13 +22,11 @@ export function PositioningSection({ data }: PositioningSectionProps) {
 
             <h2 className="mt-4 max-w-3xl whitespace-pre-line font-heading text-2xl font-medium leading-[1.12] tracking-tight sm:mt-6 sm:text-3xl sm:leading-[1.08] md:text-4xl lg:mt-7 lg:text-5xl">
               {data.heading}
+
               {data.highlight_title && (
-                <>
-                  {" "}
-                  <span className="whitespace-pre-line text-brand">
-                    {data.highlight_title}
-                  </span>
-                </>
+                <span className="block whitespace-pre-line text-brand">
+                  {data.highlight_title}
+                </span>
               )}
             </h2>
           </ScrollReveal>
