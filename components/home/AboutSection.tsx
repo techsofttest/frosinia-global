@@ -15,26 +15,26 @@ export function AboutSection({ data }: AboutSectionProps) {
   return (
     <section
       id="about"
-      className="relative overflow-hidden bg-[#ECEBE8] py-20 sm:py-28 lg:py-32"
+      className="relative overflow-hidden bg-[#ECEBE8] py-14 sm:py-20 lg:py-28"
     >
       <div className="container-main mx-auto max-w-screen-2xl px-5 sm:px-8 xl:px-16">
-        <div className="grid items-start gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+        <div className="grid items-start gap-9 sm:gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           {/* Left Column */}
-          <ScrollReveal className="lg:pt-6">
+          <ScrollReveal className="min-w-0 lg:pt-6">
             <Eyebrow>About Frosinia</Eyebrow>
 
-            <h2 className="mt-5 font-heading text-3xl font-medium leading-[1.08] tracking-tight text-ink sm:text-4xl lg:text-5xl">
+            <h2 className="mt-4 font-heading text-2xl font-medium leading-[1.12] tracking-tight text-ink sm:mt-5 sm:text-3xl sm:leading-[1.08] md:text-4xl lg:text-5xl">
               <span className="whitespace-pre-line">{data.heading}</span>{" "}
-              <span className="text-brand-dark whitespace-pre-line">
+              <span className="whitespace-pre-line text-brand-dark">
                 {data.highlight_title}
               </span>
             </h2>
 
-            <p className="mt-7 text-base leading-relaxed text-ink-soft sm:text-lg">
+            <p className="mt-5 text-sm leading-7 text-ink-soft sm:mt-7 sm:text-base sm:leading-relaxed lg:text-lg">
               {data.description}
             </p>
 
-            <div className="mt-8">
+            <div className="mt-6 sm:mt-8">
               <Button href="#services" theme="light" variant="primary">
                 Explore Our Services
               </Button>
@@ -42,35 +42,37 @@ export function AboutSection({ data }: AboutSectionProps) {
           </ScrollReveal>
 
           {/* Right Column: Image + Overlapping White Card */}
-          <ScrollReveal delay={0.12} className="relative">
-            <div className="relative aspect-[16/10] w-full overflow-hidden">
+          <ScrollReveal delay={0.12} className="relative min-w-0">
+            <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[16/10]">
               <img
                 src={data.image}
                 alt="About Frosinia"
+                loading="lazy"
                 className="h-full w-full object-cover"
               />
             </div>
 
-            <div className="relative z-10 mx-4 -mt-16 bg-white p-7 sm:mx-8 sm:-mt-24 sm:p-9 lg:-ml-10 lg:mr-16 lg:-mt-28">
-              <h3 className="font-heading text-2xl font-medium leading-snug text-ink sm:text-3xl">
+            {/* Overlapping White Card */}
+            <div className="relative z-10 mx-3 -mt-10 bg-white p-5 sm:mx-6 sm:-mt-16 sm:p-7 md:p-9 lg:-ml-10 lg:mr-16 lg:-mt-28">
+              <h3 className="font-heading text-xl font-medium leading-snug text-ink sm:text-2xl md:text-3xl">
                 {data.sub_heading}
               </h3>
 
-              <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
+              <p className="mt-3 text-sm leading-7 text-muted sm:mt-4 sm:text-base sm:leading-relaxed">
                 {data.sub_description}
               </p>
 
-              <div className="mt-6 flex items-center gap-4 border-t border-black/10 pt-5">
-                <div className="flex size-11 shrink-0 items-center justify-center text-ink">
-                  <FileCheck2 size={30} />
+              <div className="mt-5 flex items-start gap-3 border-t border-black/10 pt-4 sm:mt-6 sm:gap-4 sm:pt-5">
+                <div className="flex size-10 shrink-0 items-center justify-center text-ink sm:size-11">
+                  <FileCheck2 size={28} />
                 </div>
 
-                <div>
-                  <p className="font-heading text-base font-bold text-ink whitespace-pre-line">
+                <div className="min-w-0">
+                  <p className="whitespace-pre-line font-heading text-sm font-bold leading-snug text-ink sm:text-base">
                     {data.license_title}
                   </p>
 
-                  <p className="text-xs text-muted sm:text-sm whitespace-pre-line">
+                  <p className="mt-1 whitespace-pre-line text-xs leading-relaxed text-muted sm:text-sm">
                     {data.license_description}
                   </p>
                 </div>
