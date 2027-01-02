@@ -25,13 +25,11 @@ export function ServicesSection({ data, services }: ServicesSectionProps) {
 
             <h2 className="mt-7 max-w-3xl whitespace-pre-line font-heading text-3xl font-medium leading-[1.08] tracking-tight sm:text-4xl lg:text-5xl">
               {data.heading}
+
               {data.highlight_title && (
-                <>
-                  {" "}
-                  <span className="text-brand-dark">
-                    {data.highlight_title}
-                  </span>
-                </>
+                <span className="block text-brand-dark">
+                  {data.highlight_title}
+                </span>
               )}
             </h2>
           </div>
