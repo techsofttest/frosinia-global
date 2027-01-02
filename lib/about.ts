@@ -29,7 +29,7 @@ export async function getAboutData(): Promise<AboutApiResponse | null> {
   try {
     const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/about`, {
       next: {
-        revalidate: 1,
+        revalidate: 10,
       },
     });
 

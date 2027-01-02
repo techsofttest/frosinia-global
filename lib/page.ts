@@ -209,7 +209,7 @@ interface ApiResponse<T> {
 export async function getPages(): Promise<PagesData | null> {
   try {
     const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/pages`, {
-      next: { revalidate: 1 },
+      next: { revalidate: 10 },
     });
 
     if (!response.ok) {

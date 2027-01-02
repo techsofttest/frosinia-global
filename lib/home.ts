@@ -29,7 +29,7 @@ export async function getHomeData(): Promise<HomeApiResponse | null> {
   try {
     const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/home`, {
       next: {
-        revalidate: 1,
+        revalidate: 10,
       },
     });
 

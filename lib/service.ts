@@ -39,7 +39,7 @@ export async function getServiceData(): Promise<ServiceApiResponse | null> {
       `${process.env.NEXT_PUBLIC_API_URL}/services`,
       {
         next: {
-          revalidate: 1,
+          revalidate: 10,
         },
       },
     );
